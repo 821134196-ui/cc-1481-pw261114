@@ -1,0 +1,15 @@
+{
+  "config_name": "pause-retain-k0.5-p0ms-b16",
+  "events_sha256": "6b3ffd4244aec2c4274454da8be8ef49f43654694c9597937f5ada9e1654353c",
+  "n_events": 1609,
+  "n_packets": 200,
+  "note": "ran_at/wall_seconds 不参与确定性哈希; packets/events 哈希才是重放依据",
+  "package_version": "1.0.0",
+  "packets_sha256": "baa25d7fe4dc6cff096e0203d88c88ffd97f773d788b5fab4d920e863970f82e",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+  "python_version": "3.11.2",
+  "ran_at_utc": "2026-12-07T17:52:57+00:00",
+  "seed": 26111481,
+  "tool": "transport_lab",
+  "wall_seconds": 0.004964
+}

@@ -1,0 +1,15 @@
+{
+  "config_name": "ackcmp-combined-e4-d1500-clock_gated",
+  "events_sha256": "507139522d094348f4359b649f4287e3d0c706ff286fe80a250dc5da70c7765b",
+  "n_events": 2491,
+  "n_packets": 300,
+  "note": "ran_at/wall_seconds 不参与确定性哈希; packets/events 哈希才是重放依据",
+  "package_version": "1.0.0",
+  "packets_sha256": "df4097f7985216022ca9354c4d54bf9425d8793788a3e518e1209aabb0df77ce",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+  "python_version": "3.11.2",
+  "ran_at_utc": "2026-12-07T17:52:55+00:00",
+  "seed": 26111481,
+  "tool": "transport_lab",
+  "wall_seconds": 0.00759
+}

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="470" viewBox="0 0 980 470" role="img" aria-label="确认压缩对 ACK 数量与队列峰值的影响" style="max-width:100%;height:auto;background:#fcfcfb;font-family:system-ui,-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;">
+<title>确认压缩对 ACK 数量与队列峰值的影响</title>
+<desc>左: 五种 ACK 策略的 ACK 发出数(300 包负载); 右: 对应事件级队列峰值。ACK 授权对照臂压缩率与 combined 相同但队列峰值显著更高。</desc>
+<text x="40.0" y="34.0" font-size="17" fill="#0b0b0b" text-anchor="start" font-weight="700" style="">图 1  确认压缩: ACK 合并率相同的两种绑定, 队列后果不同</text>
+<text x="70.0" y="76.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="600" style="">ACK 数 (个)</text>
+<line x1="70.0" y1="370.0" x2="470.0" y2="370.0" stroke="#c3c2b7" stroke-width="1"/>
+<text x="62.0" y="374.0" font-size="10" fill="#898781" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">0</text>
+<line x1="70.0" y1="300.0" x2="470.0" y2="300.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="62.0" y="304.0" font-size="10" fill="#898781" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">100</text>
+<line x1="70.0" y1="230.0" x2="470.0" y2="230.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="62.0" y="234.0" font-size="10" fill="#898781" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">200</text>
+<line x1="70.0" y1="160.0" x2="470.0" y2="160.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="62.0" y="164.0" font-size="10" fill="#898781" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">300</text>
+<line x1="70.0" y1="90.0" x2="470.0" y2="90.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="62.0" y="94.0" font-size="10" fill="#898781" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">400</text>
+<rect x="87.6" y="160.0" width="44.8" height="210.0" rx="3" fill="#2a78d6"><title>ackcmp-immediate-e1-d1500-clock_gated
+ACK 数=300 (300 包, 1.0 包/ACK)</title></rect>
+<text x="110.0" y="154.0" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="600" style="font-variant-numeric:tabular-nums">300</text>
+<text x="110.0" y="386.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">immediate</text>
+<text x="110.0" y="399.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">逐包 ACK</text>
+<rect x="167.6" y="317.5" width="44.8" height="52.5" rx="3" fill="#2a78d6"><title>ackcmp-count-e4-d1500-clock_gated
+ACK 数=75 (300 包, 4.0 包/ACK)</title></rect>
+<text x="190.0" y="311.5" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="600" style="font-variant-numeric:tabular-nums">75</text>
+<text x="190.0" y="386.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">count</text>
+<text x="190.0" y="399.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">每4包</text>
+<rect x="247.6" y="265.0" width="44.8" height="105.0" rx="3" fill="#1baf7a"><title>ackcmp-time-e4-d1500-clock_gated
+ACK 数=150 (300 包, 2.0 包/ACK)</title></rect>
+<text x="270.0" y="259.0" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="600" style="font-variant-numeric:tabular-nums">150</text>
+<text x="270.0" y="386.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">time</text>
+<text x="270.0" y="399.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">1.5ms 定时</text>
+<rect x="327.6" y="265.0" width="44.8" height="105.0" rx="3" fill="#1baf7a"><title>ackcmp-combined-e4-d1500-clock_gated
+ACK 数=150 (300 包, 2.0 包/ACK)</title></rect>
+<text x="350.0" y="259.0" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="600" style="font-variant-numeric:tabular-nums">150</text>
+<text x="350.0" y="386.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">combined</text>
+<text x="350.0" y="399.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">计数+定时</text>
+<rect x="407.6" y="265.0" width="44.8" height="105.0" rx="3" fill="#eb6834"><title>ackcmp-combined-e4-d1500-ack_granted
+ACK 数=150 (300 包, 2.0 包/ACK)</title></rect>
+<text x="430.0" y="259.0" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="600" style="font-variant-numeric:tabular-nums">150</text>
+<text x="430.0" y="386.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">ACK授权</text>
+<text x="430.0" y="399.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">对照臂</text>
+<text x="560.0" y="76.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="600" style="">队列峰值 (包)</text>
+<line x1="560.0" y1="370.0" x2="940.0" y2="370.0" stroke="#c3c2b7" stroke-width="1"/>
+<text x="552.0" y="374.0" font-size="10" fill="#898781" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">0</text>
+<line x1="560.0" y1="300.0" x2="940.0" y2="300.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="552.0" y="304.0" font-size="10" fill="#898781" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">10</text>
+<line x1="560.0" y1="230.0" x2="940.0" y2="230.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="552.0" y="234.0" font-size="10" fill="#898781" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">20</text>
+<line x1="560.0" y1="160.0" x2="940.0" y2="160.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="552.0" y="164.0" font-size="10" fill="#898781" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">30</text>
+<line x1="560.0" y1="90.0" x2="940.0" y2="90.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="552.0" y="94.0" font-size="10" fill="#898781" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">40</text>
+<rect x="576.7" y="356.0" width="42.6" height="14.0" rx="3" fill="#2a78d6"><title>ackcmp-immediate-e1-d1500-clock_gated
+事件级队列峰值=2 包, 丢包=0</title></rect>
+<text x="598.0" y="350.0" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="600" style="font-variant-numeric:tabular-nums">2</text>
+<text x="598.0" y="386.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">immediate</text>
+<text x="598.0" y="399.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">逐包 ACK</text>
+<rect x="652.7" y="356.0" width="42.6" height="14.0" rx="3" fill="#2a78d6"><title>ackcmp-count-e4-d1500-clock_gated
+事件级队列峰值=2 包, 丢包=0</title></rect>
+<text x="674.0" y="350.0" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="600" style="font-variant-numeric:tabular-nums">2</text>
+<text x="674.0" y="386.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">count</text>
+<text x="674.0" y="399.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">每4包</text>
+<rect x="728.7" y="356.0" width="42.6" height="14.0" rx="3" fill="#1baf7a"><title>ackcmp-time-e4-d1500-clock_gated
+事件级队列峰值=2 包, 丢包=0</title></rect>
+<text x="750.0" y="350.0" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="600" style="font-variant-numeric:tabular-nums">2</text>
+<text x="750.0" y="386.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">time</text>
+<text x="750.0" y="399.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">1.5ms 定时</text>
+<rect x="804.7" y="356.0" width="42.6" height="14.0" rx="3" fill="#1baf7a"><title>ackcmp-combined-e4-d1500-clock_gated
+事件级队列峰值=2 包, 丢包=0</title></rect>
+<text x="826.0" y="350.0" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="600" style="font-variant-numeric:tabular-nums">2</text>
+<text x="826.0" y="386.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">combined</text>
+<text x="826.0" y="399.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">计数+定时</text>
+<rect x="880.7" y="139.0" width="42.6" height="231.0" rx="3" fill="#eb6834"><title>ackcmp-combined-e4-d1500-ack_granted
+事件级队列峰值=33 包, 丢包=0</title></rect>
+<text x="902.0" y="133.0" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="600" style="font-variant-numeric:tabular-nums">33</text>
+<text x="902.0" y="386.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">ACK授权</text>
+<text x="902.0" y="399.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">对照臂</text>
+<rect x="70.0" y="431.0" width="12.0" height="12.0" rx="2" fill="#2a78d6" stroke="#c3c2b7" stroke-width="1"></rect>
+<text x="88.0" y="441.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400" style="">clock_gated: 逐包/计数模式</text>
+<rect x="362.0" y="431.0" width="12.0" height="12.0" rx="2" fill="#1baf7a" stroke="#c3c2b7" stroke-width="1"></rect>
+<text x="380.0" y="441.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400" style="">clock_gated: 定时/组合合并</text>
+<rect x="654.0" y="431.0" width="12.0" height="12.0" rx="2" fill="#eb6834" stroke="#c3c2b7" stroke-width="1"></rect>
+<text x="672.0" y="441.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400" style="">ack_granted: ACK 直接授权(对照)</text>
+</svg>

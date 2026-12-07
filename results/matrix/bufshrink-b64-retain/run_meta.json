@@ -1,0 +1,15 @@
+{
+  "config_name": "bufshrink-b64-retain",
+  "events_sha256": "79cfbfebff2f5746ce76eec7e40e17f0ee31947ffe355a768f975b06feaf9f30",
+  "n_events": 1878,
+  "n_packets": 200,
+  "note": "ran_at/wall_seconds 不参与确定性哈希; packets/events 哈希才是重放依据",
+  "package_version": "1.0.0",
+  "packets_sha256": "0ec0ba3e0049c71dfcaf836d39f8f8b6fc743ec0fc5670598c4a1462a2a13e9b",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+  "python_version": "3.11.2",
+  "ran_at_utc": "2026-12-07T17:52:58+00:00",
+  "seed": 26111481,
+  "tool": "transport_lab",
+  "wall_seconds": 0.005629
+}

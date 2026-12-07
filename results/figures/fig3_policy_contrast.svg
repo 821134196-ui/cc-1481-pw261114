@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480" role="img" aria-label="停顿恢复策略对比: 完成时间, 恢复后窗口, 窗口恢复耗时" style="max-width:100%;height:auto;background:#fcfcfb;font-family:system-ui,-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;">
+<title>停顿恢复策略对比: 完成时间, 恢复后窗口, 窗口恢复耗时</title>
+<desc>四个标准停顿场景的总完成时间、恢复瞬间 cwnd 与 cwnd 回到历史值的耗时。</desc>
+<text x="40.0" y="34.0" font-size="17" fill="#0b0b0b" text-anchor="start" font-weight="700" style="">图 3  新鲜估计下 retain 全面更快; 长空闲衰减后优势收窄</text>
+<text x="60.0" y="76.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="600" style="">总完成时间 (s)</text>
+<line x1="60.0" y1="380.0" x2="340.0" y2="380.0" stroke="#c3c2b7" stroke-width="1"/>
+<text x="52.0" y="384.0" font-size="10" fill="#898781" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">0.00</text>
+<line x1="60.0" y1="307.5" x2="340.0" y2="307.5" stroke="#e1e0d9" stroke-width="1"/>
+<text x="52.0" y="311.5" font-size="10" fill="#898781" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">0.50</text>
+<line x1="60.0" y1="235.0" x2="340.0" y2="235.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="52.0" y="239.0" font-size="10" fill="#898781" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">1.00</text>
+<line x1="60.0" y1="162.5" x2="340.0" y2="162.5" stroke="#e1e0d9" stroke-width="1"/>
+<text x="52.0" y="166.5" font-size="10" fill="#898781" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">1.50</text>
+<line x1="60.0" y1="90.0" x2="340.0" y2="90.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="52.0" y="94.0" font-size="10" fill="#898781" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">2.00</text>
+<rect x="75.4" y="265.0" width="39.2" height="115.0" rx="3" fill="#2a78d6"><title>pause-restart-k0.5-p500ms-b16: 总完成 0.7933s</title></rect>
+<text x="95.0" y="259.0" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="600" style="font-variant-numeric:tabular-nums">0.79</text>
+<text x="95.0" y="396.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">短停 500ms</text>
+<text x="95.0" y="409.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">restart</text>
+<rect x="145.4" y="279.8" width="39.2" height="100.2" rx="3" fill="#eb6834"><title>pause-retain-k0.5-p500ms-b16: 总完成 0.6911s</title></rect>
+<text x="165.0" y="273.8" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="600" style="font-variant-numeric:tabular-nums">0.69</text>
+<text x="165.0" y="396.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">短停 500ms</text>
+<text x="165.0" y="409.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">retain k=0.5</text>
+<rect x="215.4" y="120.0" width="39.2" height="260.0" rx="3" fill="#2a78d6"><title>pause-restart-k0.5-p1500ms-b16: 总完成 1.7933s</title></rect>
+<text x="235.0" y="114.0" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="600" style="font-variant-numeric:tabular-nums">1.79</text>
+<text x="235.0" y="396.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">长停 1500ms</text>
+<text x="235.0" y="409.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">restart</text>
+<rect x="285.4" y="134.4" width="39.2" height="245.6" rx="3" fill="#eb6834"><title>pause-retain-k0.75-p1500ms-b16: 总完成 1.6941s</title></rect>
+<text x="305.0" y="128.4" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="600" style="font-variant-numeric:tabular-nums">1.69</text>
+<text x="305.0" y="396.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">长停 1500ms</text>
+<text x="305.0" y="409.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">retain k=0.75</text>
+<text x="380.0" y="76.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="600" style="">恢复后 cwnd (包)</text>
+<line x1="380.0" y1="380.0" x2="660.0" y2="380.0" stroke="#c3c2b7" stroke-width="1"/>
+<text x="372.0" y="384.0" font-size="10" fill="#898781" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">0</text>
+<line x1="380.0" y1="307.5" x2="660.0" y2="307.5" stroke="#e1e0d9" stroke-width="1"/>
+<text x="372.0" y="311.5" font-size="10" fill="#898781" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">18</text>
+<line x1="380.0" y1="235.0" x2="660.0" y2="235.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="372.0" y="239.0" font-size="10" fill="#898781" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">35</text>
+<line x1="380.0" y1="162.5" x2="660.0" y2="162.5" stroke="#e1e0d9" stroke-width="1"/>
+<text x="372.0" y="166.5" font-size="10" fill="#898781" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">52</text>
+<line x1="380.0" y1="90.0" x2="660.0" y2="90.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="372.0" y="94.0" font-size="10" fill="#898781" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">70</text>
+<rect x="395.4" y="363.4" width="39.2" height="16.6" rx="3" fill="#2a78d6"><title>pause-restart-k0.5-p500ms-b16: 恢复后 cwnd=4.0 (旧 64.0), freshness=1.0, stale=False</title></rect>
+<text x="415.0" y="357.4" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="600" style="font-variant-numeric:tabular-nums">4</text>
+<text x="415.0" y="396.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">短停 500ms</text>
+<text x="415.0" y="409.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">restart</text>
+<rect x="465.4" y="247.4" width="39.2" height="132.6" rx="3" fill="#eb6834"><title>pause-retain-k0.5-p500ms-b16: 恢复后 cwnd=32.0 (旧 64.0), freshness=1.0, stale=False</title></rect>
+<text x="485.0" y="241.4" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="600" style="font-variant-numeric:tabular-nums">32</text>
+<text x="485.0" y="396.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">短停 500ms</text>
+<text x="485.0" y="409.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">retain k=0.5</text>
+<rect x="535.4" y="363.4" width="39.2" height="16.6" rx="3" fill="#2a78d6"><title>pause-restart-k0.5-p1500ms-b16: 恢复后 cwnd=4.0 (旧 64.0), freshness=1.0, stale=True</title></rect>
+<text x="555.0" y="357.4" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="600" style="font-variant-numeric:tabular-nums">4</text>
+<text x="555.0" y="396.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">长停 1500ms</text>
+<text x="555.0" y="409.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">restart</text>
+<rect x="605.4" y="253.2" width="39.2" height="126.8" rx="3" fill="#eb6834"><title>pause-retain-k0.75-p1500ms-b16: 恢复后 cwnd=30.606 (旧 64.0), freshness=0.6376, stale=True</title></rect>
+<text x="625.0" y="247.2" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="600" style="font-variant-numeric:tabular-nums">31</text>
+<text x="625.0" y="396.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">长停 1500ms</text>
+<text x="625.0" y="409.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">retain k=0.75</text>
+<line x1="380.0" y1="114.9" x2="660.0" y2="114.9" stroke="#898781" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="656.0" y="109.9" font-size="10.5" fill="#898781" text-anchor="end" font-weight="400" style="">历史 cwnd=64</text>
+<text x="700.0" y="76.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="600" style="">cwnd 恢复耗时 (ms)</text>
+<line x1="700.0" y1="380.0" x2="960.0" y2="380.0" stroke="#c3c2b7" stroke-width="1"/>
+<text x="692.0" y="384.0" font-size="10" fill="#898781" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">0</text>
+<line x1="700.0" y1="307.5" x2="960.0" y2="307.5" stroke="#e1e0d9" stroke-width="1"/>
+<text x="692.0" y="311.5" font-size="10" fill="#898781" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">60</text>
+<line x1="700.0" y1="235.0" x2="960.0" y2="235.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="692.0" y="239.0" font-size="10" fill="#898781" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">120</text>
+<line x1="700.0" y1="162.5" x2="960.0" y2="162.5" stroke="#e1e0d9" stroke-width="1"/>
+<text x="692.0" y="166.5" font-size="10" fill="#898781" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">180</text>
+<line x1="700.0" y1="90.0" x2="960.0" y2="90.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="692.0" y="94.0" font-size="10" fill="#898781" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">240</text>
+<rect x="714.3" y="132.3" width="36.4" height="247.7" rx="3" fill="#2a78d6"><title>pause-restart-k0.5-p500ms-b16: cwnd 回到历史水平耗时 205ms</title></rect>
+<text x="732.5" y="126.3" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="600" style="font-variant-numeric:tabular-nums">205</text>
+<text x="732.5" y="396.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">短停 500ms</text>
+<text x="732.5" y="409.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">restart</text>
+<rect x="779.3" y="289.4" width="36.4" height="90.6" rx="3" fill="#eb6834"><title>pause-retain-k0.5-p500ms-b16: cwnd 回到历史水平耗时 75ms</title></rect>
+<text x="797.5" y="283.4" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="600" style="font-variant-numeric:tabular-nums">75</text>
+<text x="797.5" y="396.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">短停 500ms</text>
+<text x="797.5" y="409.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">retain k=0.5</text>
+<rect x="844.3" y="132.3" width="36.4" height="247.7" rx="3" fill="#2a78d6"><title>pause-restart-k0.5-p1500ms-b16: cwnd 回到历史水平耗时 205ms</title></rect>
+<text x="862.5" y="126.3" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="600" style="font-variant-numeric:tabular-nums">205</text>
+<text x="862.5" y="396.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">长停 1500ms</text>
+<text x="862.5" y="409.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">restart</text>
+<rect x="909.3" y="271.2" width="36.4" height="108.8" rx="3" fill="#eb6834"><title>pause-retain-k0.75-p1500ms-b16: cwnd 回到历史水平耗时 90ms</title></rect>
+<text x="927.5" y="265.2" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="600" style="font-variant-numeric:tabular-nums">90</text>
+<text x="927.5" y="396.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">长停 1500ms</text>
+<text x="927.5" y="409.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400" style="">retain k=0.75</text>
+<rect x="60.0" y="443.0" width="12.0" height="12.0" rx="2" fill="#2a78d6" stroke="#c3c2b7" stroke-width="1"></rect>
+<text x="78.0" y="453.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400" style="">restart (重新慢启动)</text>
+<rect x="292.0" y="443.0" width="12.0" height="12.0" rx="2" fill="#eb6834" stroke="#c3c2b7" stroke-width="1"></rect>
+<text x="310.0" y="453.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400" style="">retain (保留部分额度)</text>
+</svg>

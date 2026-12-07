@@ -1,0 +1,107 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "axis": "全局",
+      "detail": "失败场景: 无",
+      "expected": "全部 completed=True 且 all_checks_passed=True",
+      "id": "G0-invariants",
+      "observed": {
+        "failed": []
+      },
+      "passed": true,
+      "title": "所有场景终态完成且 7 项不变量全部通过"
+    },
+    {
+      "axis": "恢复探针",
+      "detail": "probe-overflow-retain-k100-p1500-b8: preResumeDrops=0, totalDrops=15; probe-overflow-restart-p1500-b8: preResumeDrops=0, totalDrops=8; probe-overflow-retain-k50-p1500-b8: preResumeDrops=0, totalDrops=10; probe-overflow-retain-k100-p1500-b4: preResumeDrops=0, totalDrops=19; probe-overflow-retain-k100-p500-b8: preResumeDrops=0, totalDrops=17; probe-overflow-retain-k100-p1500-b16: preResumeDrops=0, totalDrops=0",
+      "expected": "所有探针 pre_resume_drops=0",
+      "id": "P1-clean-history",
+      "observed": {
+        "probe-overflow-restart-p1500-b8": 0,
+        "probe-overflow-retain-k100-p1500-b16": 0,
+        "probe-overflow-retain-k100-p1500-b4": 0,
+        "probe-overflow-retain-k100-p1500-b8": 0,
+        "probe-overflow-retain-k100-p500-b8": 0,
+        "probe-overflow-retain-k50-p1500-b8": 0
+      },
+      "passed": true,
+      "title": "所有探针第一阶段在恢复前零丢包(恢复对比不受历史污染)"
+    },
+    {
+      "axis": "恢复探针",
+      "detail": "probe-overflow-retain-k100-p1500-b8: total=15 pre=0, early=6, late=9; probe-overflow-restart-p1500-b8: total=8 pre=0, early=8, late=0; probe-overflow-retain-k50-p1500-b8: total=10 pre=0, early=10, late=0; probe-overflow-retain-k100-p1500-b4: total=19 pre=0, early=4, late=15; probe-overflow-retain-k100-p500-b8: total=17 pre=0, early=10, late=7; probe-overflow-retain-k100-p1500-b16: total=0 pre=0, early=0, late=0",
+      "expected": "drops == pre + early + late",
+      "id": "P2-drop-attribution-identity",
+      "observed": null,
+      "passed": true,
+      "title": "丢包归因恒等式: 总丢包 = 恢复前 + 恢复后250ms窗口内 + 窗口后"
+    },
+    {
+      "axis": "恢复探针",
+      "detail": "burst=12, instantQ=8, earlyDrops=6, totalDrops=15",
+      "expected": "burst=12, instantQ=8, early_drops>=3",
+      "id": "P3-retain-k100-long-b8-instant-overflow",
+      "observed": {
+        "burst": 12,
+        "early_drops": 6,
+        "instant_q": 8
+      },
+      "passed": true,
+      "title": "长空闲+全额保留+b8: 恢复瞬间突发 B0=12, 瞬时队列顶到 8, 窗口内≥3 丢包"
+    },
+    {
+      "axis": "恢复探针",
+      "detail": "instant: burst=4, iq=3; ramp: rq=8, earlyDrops=8, totalDrops=8",
+      "expected": "瞬间 burst=4/iq<=4; ramp q>=8 且 early_drops>=5",
+      "id": "P4-restart-b8-instant-safe-but-ramp-loss",
+      "observed": {
+        "early_drops": 8,
+        "instant_burst": 4,
+        "instant_q": 3,
+        "ramp_q": 8
+      },
+      "passed": true,
+      "title": "同条件 restart 恢复瞬间突发仅 4、瞬时队列≤4(无即时冲击); 但 SS 爬坡+合并 ACK 反馈在 5~250ms 窗口顶满 b8 并产生≥5 丢包"
+    },
+    {
+      "axis": "恢复探针",
+      "detail": "new_cwnd=6.376, burst=6, iq=5, rq=8, earlyDrops=10",
+      "expected": "初始 burst<=6/iq<=6; ramp 窗口 early_drops>=5",
+      "id": "P5-retain-k50-b8-instant-safe-ramp-still-pressured",
+      "observed": null,
+      "passed": true,
+      "title": "长空闲+半额保留(衰减后 cwnd≈6.4): 初始突发 6 不填满 b8; 但慢启动继续增长 + 令牌桶蓄额(16)使爬坡窗口仍出现排队/丢包"
+    },
+    {
+      "axis": "恢复探针",
+      "detail": "old=12.0, new=7.651, burst=7, iq=4, earlyDrops=4, totalDrops=19, rex=20, fin=6.1431s",
+      "expected": "burst=7, iq=4, early_drops>=2, total_drops>=10",
+      "id": "P6-k100-long-b4-severe",
+      "observed": null,
+      "passed": true,
+      "title": "长空闲+全额保留+b4(干净短历史): 恢复突发 7 超过缓冲 4, 瞬时队列顶满 4 且窗口内≥2 丢包, 全程恢复代价高"
+    },
+    {
+      "axis": "恢复探针",
+      "detail": "stale=False, freshness=1.0, burst=16, iq=8, earlyDrops=10",
+      "expected": "stale=False, burst=16, early_drops>=5",
+      "id": "P7-k100-short-b8-stale-independent",
+      "observed": null,
+      "passed": true,
+      "title": "短停顿(估计新鲜 freshness=1)+全额保留+b8: cwnd=20 被令牌桶截到 B0=16, 与 stale 无关的纯额度冲击同样即时溢出(≥5 丢包)"
+    },
+    {
+      "axis": "恢复探针",
+      "detail": "burst=12, iq=11, rq=15, drops=0, qWaitP95=13049.999999999996us, qWaitMax=15000us",
+      "expected": "drops=0, instantQ>=10, qWaitP95>1ms",
+      "id": "P8-k100-long-b16-queue-only",
+      "observed": {
+        "instant_q": 11,
+        "qwait_p95": 13049.999999999996
+      },
+      "passed": true,
+      "title": "同一恢复额度(B0=12)在 b16 下零丢包但瞬时队列≥10、p95 排队等待>1ms: 排队与丢包之间的缓冲阈值分界"
+    }
+  ]
+}

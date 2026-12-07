@@ -1,0 +1,15 @@
+{
+  "config_name": "probe-overflow-restart-p1500-b8",
+  "events_sha256": "66d57c163066e13f1b33117884b1c52d63de3a4f71b78cb94edd987a34b58ec4",
+  "n_events": 1258,
+  "n_packets": 80,
+  "note": "ran_at/wall_seconds 不参与确定性哈希; packets/events 哈希才是重放依据",
+  "package_version": "1.0.0",
+  "packets_sha256": "59254c426142c6e171a739904e65a8afdb95a6e3861f03b03ea287ed4e881468",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+  "python_version": "3.11.2",
+  "ran_at_utc": "2026-12-07T17:52:58+00:00",
+  "seed": 26111481,
+  "tool": "transport_lab",
+  "wall_seconds": 0.006574
+}

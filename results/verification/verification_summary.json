@@ -1,0 +1,1568 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "axis": "全局",
+      "detail": "失败场景: 无",
+      "expected": "全部 completed=True 且 all_checks_passed=True",
+      "id": "G0-invariants",
+      "observed": {
+        "failed": []
+      },
+      "passed": true,
+      "title": "所有场景终态完成且 7 项不变量全部通过"
+    },
+    {
+      "axis": "确认压缩",
+      "detail": "acks=300, packets/ack=1.0, qPeak=2",
+      "expected": "acks≈300, packets/ack≈1",
+      "id": "V1.1-immediate-ack-every-packet",
+      "observed": 300,
+      "passed": true,
+      "title": "immediate 模式 300 包产生约 300 个 ACK(无合并)"
+    },
+    {
+      "axis": "确认压缩",
+      "detail": "acks=75, packets/ack=4.0",
+      "expected": "acks=75 (300/4)",
+      "id": "V1.2-count-merge-4x",
+      "observed": 75,
+      "passed": true,
+      "title": "count 模式每 4 包一个 ACK => ACK 数精确压缩到 75"
+    },
+    {
+      "axis": "确认压缩",
+      "detail": "acks=150, packets/ack=2.0",
+      "expected": "acks≈150",
+      "id": "V1.3-time-merge",
+      "observed": 150,
+      "passed": true,
+      "title": "time 模式 1.5ms 定时器按到达节奏合并约 2 包/ACK"
+    },
+    {
+      "axis": "确认压缩",
+      "detail": "combined acks=150 vs immediate=300, packets/ack=2.0, qPeak=2",
+      "expected": "acks≈150 (<180)",
+      "id": "V1.4-combined-compresses",
+      "observed": 150,
+      "passed": true,
+      "title": "combined(计数+定时)同样把 ACK 数压缩到 immediate 的 40% 以下"
+    },
+    {
+      "axis": "确认压缩",
+      "detail": "ack_granted: acks=150, qPeak=33, drops=0; clock_gated combined: acks=150, qPeak=2",
+      "expected": "ACK 数相近但 ack_granted qPeak>=10 且 >=2x clock_gated",
+      "id": "V1.5-binding-control-ack-grant-burst",
+      "observed": {
+        "clock_acks": 150,
+        "clock_qpeak": 2,
+        "grant_acks": 150,
+        "grant_qpeak": 33
+      },
+      "passed": true,
+      "title": "对照臂: ACK 批直接资助令牌时压缩率相同, 但批量授权造成显著排队"
+    },
+    {
+      "axis": "确认压缩",
+      "detail": "qPeak=2, drops=0, sender_burst_max=3",
+      "expected": "qPeak<=4, drops=0",
+      "id": "V1.6-clock-gated-pacing-protects",
+      "observed": 2,
+      "passed": true,
+      "title": "同一合并策略走时钟令牌闸(小桶 2 包)时队列峰值被压在低位"
+    },
+    {
+      "axis": "应用停顿",
+      "detail": "pause-restart-k0.5-p500ms-b16: state={'inflight_pkts': 0, 'inflight_bytes': 0, 'queue_pkts': 0, 'queue_bytes': 0, 'token_balance_bytes': 16000, 'app_queue_pkts': 140}; pause-retain-k0.5-p500ms-b16: state={'inflight_pkts': 0, 'inflight_bytes': 0, 'queue_pkts': 0, 'queue_bytes': 0, 'token_balance_bytes': 16000, 'app_queue_pkts': 140}; pause-restart-k0.5-p1500ms-b16: state={'inflight_pkts': 0, 'inflight_bytes': 0, 'queue_pkts': 0, 'queue_bytes': 0, 'token_balance_bytes': 16000, 'app_queue_pkts': 140}; pause-retain-k0.75-p1500ms-b16: state={'inflight_pkts': 0, 'inflight_bytes': 0, 'queue_pkts': 0, 'queue_bytes': 0, 'token_balance_bytes': 16000, 'app_queue_pkts': 140}",
+      "expected": "inflight_pkts=0 且 queue_pkts=0",
+      "id": "V2.1-resume-unit-quiescent",
+      "observed": [
+        {
+          "app_queue_pkts": 140,
+          "inflight_bytes": 0,
+          "inflight_pkts": 0,
+          "queue_bytes": 0,
+          "queue_pkts": 0,
+          "token_balance_bytes": 16000
+        },
+        {
+          "app_queue_pkts": 140,
+          "inflight_bytes": 0,
+          "inflight_pkts": 0,
+          "queue_bytes": 0,
+          "queue_pkts": 0,
+          "token_balance_bytes": 16000
+        },
+        {
+          "app_queue_pkts": 140,
+          "inflight_bytes": 0,
+          "inflight_pkts": 0,
+          "queue_bytes": 0,
+          "queue_pkts": 0,
+          "token_balance_bytes": 16000
+        },
+        {
+          "app_queue_pkts": 140,
+          "inflight_bytes": 0,
+          "inflight_pkts": 0,
+          "queue_bytes": 0,
+          "queue_pkts": 0,
+          "token_balance_bytes": 16000
+        }
+      ],
+      "passed": true,
+      "title": "四个停顿场景恢复时刻管道已排空(在途=0, 路由器队列=0), 对比不受残留污染"
+    },
+    {
+      "axis": "应用停顿",
+      "detail": "p500: 64.0->4.0; p1500: 64.0->4.0",
+      "expected": "new_cwnd=4.0",
+      "id": "V2.2-restart-resets-cwnd",
+      "observed": [
+        4.0,
+        4.0
+      ],
+      "passed": true,
+      "title": "restart 恢复时 cwnd 回到初始 4 包且速率估计被重置"
+    },
+    {
+      "axis": "应用停顿",
+      "detail": "p500 restart stale=False, age=297744us; retain freshness=1.0",
+      "expected": "estimate_stale=False, freshness=1.0",
+      "id": "V2.3-short-pause-estimate-fresh",
+      "observed": [
+        false,
+        false
+      ],
+      "passed": true,
+      "title": "停 500ms(< stale_horizon=600ms)时旧速率估计仍判为新鲜"
+    },
+    {
+      "axis": "应用停顿",
+      "detail": "freshness=0.6376 (解析值 exp(-0.9/2.0)=0.6376); cwnd 64.0->30.606, est_rate=41182.3 vs link=1000000",
+      "expected": "stale=True, freshness≈0.638, new_cwnd≈30.6",
+      "id": "V2.4-long-pause-estimate-stale",
+      "observed": {
+        "freshness": 0.6376,
+        "new_cwnd": 30.606,
+        "stale": true
+      },
+      "passed": true,
+      "title": "停 1500ms(> 600ms)后旧速率估计判为失效, retain 额度按 exp 衰减"
+    },
+    {
+      "axis": "应用停顿",
+      "detail": "retain new_cwnd=32.0 (old=64.0); restart=4",
+      "expected": "new_cwnd≈32",
+      "id": "V2.5-retain-keeps-partial-quota",
+      "observed": 32.0,
+      "passed": true,
+      "title": "短停顿 retain k=0.5 保留 cwnd≈32(远大于 restart 的 4)"
+    },
+    {
+      "axis": "应用停顿",
+      "detail": "cwnd 恢复到 old=64 的耗时: restart=205000us, retain=75000us",
+      "expected": "retain 恢复时间 < 0.6 × restart",
+      "id": "V2.6-retain-recovers-faster",
+      "observed": {
+        "restart_recover_us": 205000,
+        "retain_recover_us": 75000
+      },
+      "passed": true,
+      "title": "新鲜估计下保留额度使 cwnd 回到历史水平的时间显著短于重新慢启动"
+    },
+    {
+      "axis": "应用停顿",
+      "detail": "finish: restart p500=0.7933s, retain p500=0.6911s; drops: [0, 0, 0, 0]",
+      "expected": "retain 快 ≥20ms 且 drops 全 0",
+      "id": "V2.7-retain-finishes-sooner-clean-b16",
+      "observed": {
+        "drops": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "restart_s": 0.7933,
+        "retain_s": 0.6911
+      },
+      "passed": true,
+      "title": "b16 干净单元中 retain 短停顿场景总完成时间比 restart 快 ≥20ms, 且四场景零丢包"
+    },
+    {
+      "axis": "缓冲变小",
+      "detail": "bufshrink-b64-retain: qPeak=16<=b64; bufshrink-b16-retain: qPeak=16<=b16; bufshrink-b8-retain: qPeak=8<=b8",
+      "expected": "qPeak <= buffer_packets",
+      "id": "V3.1-queue-never-exceeds-buffer",
+      "observed": [
+        [
+          "bufshrink-b64-retain",
+          16,
+          64
+        ],
+        [
+          "bufshrink-b16-retain",
+          16,
+          16
+        ],
+        [
+          "bufshrink-b8-retain",
+          8,
+          8
+        ]
+      ],
+      "passed": true,
+      "title": "所有缓冲场景事件级队列峰值不超过配置缓冲( drop-tail 容量判据成立)"
+    },
+    {
+      "axis": "缓冲变小",
+      "detail": "b64: qPeak=16, drops=0; b16: qPeak=16, drops=0",
+      "expected": "drops=0",
+      "id": "V3.2-large-buffer-no-loss",
+      "observed": [
+        0,
+        0
+      ],
+      "passed": true,
+      "title": "b64/b16 下激进恢复(k=0.75, 长停顿)不丢包"
+    },
+    {
+      "axis": "缓冲变小",
+      "detail": "b8: qPeak=8, drops=8, rex=9(fast=1, timeout=8), finish=2.146s",
+      "expected": "drops>=5, retrans>=5",
+      "id": "V3.3-small-buffer-loss",
+      "observed": {
+        "drops": 8,
+        "rex": 9
+      },
+      "passed": true,
+      "title": "b8 时同一恢复出现成批丢包与重传(缓冲变小因果成立)"
+    }
+  ],
+  "n_checks": 17,
+  "n_scenarios": 12,
+  "rows": [
+    {
+      "ack_arrival_burst_max_pkts": 2,
+      "ack_delay_us": 1500,
+      "ack_every": 1,
+      "ack_mode": "immediate",
+      "ack_ratio_per_packet": 1.0,
+      "acks_emitted": 300,
+      "acks_received": 300,
+      "all_checks_passed": true,
+      "budget_binding": "clock_gated",
+      "buffer_packets": 64,
+      "completed": true,
+      "cwnd_peak_pkts": 67.47,
+      "cwnd_recover_us": null,
+      "drop_seqs": [],
+      "drops": 0,
+      "duration_s": 0.4443,
+      "early_250ms_peak_q_pkts": null,
+      "early_drops": null,
+      "fast_rex": 0,
+      "finish_us": 444320,
+      "instant_5ms_peak_q_pkts": null,
+      "invariants": [
+        {
+          "detail": "completed=True, packets=300, acked=300, inflight=0",
+          "name": "terminal_all_acked",
+          "ok": true
+        },
+        {
+          "detail": "attempt_bytes=300000, token_consumed=300000, wire_attempts=300, send_times=300",
+          "name": "token_conservation",
+          "ok": true
+        },
+        {
+          "detail": "min sampled token balance = 744 bytes",
+          "name": "token_balance_nonnegative",
+          "ok": true
+        },
+        {
+          "detail": "violating seqs=[]",
+          "name": "packet_lifecycle_order",
+          "ok": true
+        },
+        {
+          "detail": "events=2789, nondecreasing=True",
+          "name": "event_time_monotonic",
+          "ok": true
+        },
+        {
+          "detail": "acks=300, packets=300",
+          "name": "ack_count_sane",
+          "ok": true
+        },
+        {
+          "detail": "ledger_bytes=0, ledger_pkts=0",
+          "name": "inflight_ledger_consistent",
+          "ok": true
+        }
+      ],
+      "late_drops": null,
+      "late_peak_q_pkts": null,
+      "mss_bytes": 1000,
+      "name": "ackcmp-immediate-e1-d1500-clock_gated",
+      "pacing_ratio": 1.0,
+      "packets_per_ack": 1.0,
+      "pause_ms": 0,
+      "pause_us": 0,
+      "pre_resume_drops": 0,
+      "queue_mean_pkts": 0.659,
+      "queue_peak_pkts": 2,
+      "queue_wait_max_us": 1000,
+      "queue_wait_p95_us": 1000.0,
+      "ramp_5_250ms_peak_q_pkts": null,
+      "resume": {},
+      "resume_instant_burst_pkts": null,
+      "resume_policy": "restart",
+      "retain_fraction": 0.5,
+      "retransmissions": 0,
+      "rtt_p50_us": 42064.0,
+      "rtt_p95_us": 42064.0,
+      "sender_burst_max_pkts": 3,
+      "stale_horizon_us": 600000,
+      "stale_tau_us": 2000000,
+      "state_at_resume": null,
+      "stop_reason": "all_acked",
+      "throughput_bps": 675189.1,
+      "timed_out": false,
+      "timeout_rex": 0,
+      "token_cap_packets": 2,
+      "total_packets": 300,
+      "trace_dir": "/workspace/results/verification/ackcmp-immediate-e1-d1500-clock_gated",
+      "wall_seconds": 0.0129
+    },
+    {
+      "ack_arrival_burst_max_pkts": 1,
+      "ack_delay_us": 1500,
+      "ack_every": 4,
+      "ack_mode": "count",
+      "ack_ratio_per_packet": 0.25,
+      "acks_emitted": 75,
+      "acks_received": 75,
+      "all_checks_passed": true,
+      "budget_binding": "clock_gated",
+      "buffer_packets": 64,
+      "completed": true,
+      "cwnd_peak_pkts": 67.56,
+      "cwnd_recover_us": null,
+      "drop_seqs": [],
+      "drops": 0,
+      "duration_s": 0.4563,
+      "early_250ms_peak_q_pkts": null,
+      "early_drops": null,
+      "fast_rex": 0,
+      "finish_us": 456320,
+      "instant_5ms_peak_q_pkts": null,
+      "invariants": [
+        {
+          "detail": "completed=True, packets=300, acked=300, inflight=0",
+          "name": "terminal_all_acked",
+          "ok": true
+        },
+        {
+          "detail": "attempt_bytes=300000, token_consumed=300000, wire_attempts=300, send_times=300",
+          "name": "token_conservation",
+          "ok": true
+        },
+        {
+          "detail": "min sampled token balance = 744 bytes",
+          "name": "token_balance_nonnegative",
+          "ok": true
+        },
+        {
+          "detail": "violating seqs=[]",
+          "name": "packet_lifecycle_order",
+          "ok": true
+        },
+        {
+          "detail": "events=2342, nondecreasing=True",
+          "name": "event_time_monotonic",
+          "ok": true
+        },
+        {
+          "detail": "acks=75, packets=300, mode=count",
+          "name": "ack_count_sane",
+          "ok": true
+        },
+        {
+          "detail": "ledger_bytes=0, ledger_pkts=0",
+          "name": "inflight_ledger_consistent",
+          "ok": true
+        }
+      ],
+      "late_drops": null,
+      "late_peak_q_pkts": null,
+      "mss_bytes": 1000,
+      "name": "ackcmp-count-e4-d1500-clock_gated",
+      "pacing_ratio": 1.0,
+      "packets_per_ack": 4.0,
+      "pause_ms": 0,
+      "pause_us": 0,
+      "pre_resume_drops": 0,
+      "queue_mean_pkts": 0.648,
+      "queue_peak_pkts": 2,
+      "queue_wait_max_us": 1000,
+      "queue_wait_p95_us": 1000.0,
+      "ramp_5_250ms_peak_q_pkts": null,
+      "resume": {},
+      "resume_instant_burst_pkts": null,
+      "resume_policy": "restart",
+      "retain_fraction": 0.5,
+      "retransmissions": 0,
+      "rtt_p50_us": 43564.0,
+      "rtt_p95_us": 45064.0,
+      "sender_burst_max_pkts": 3,
+      "stale_horizon_us": 600000,
+      "stale_tau_us": 2000000,
+      "state_at_resume": null,
+      "stop_reason": "all_acked",
+      "throughput_bps": 657433.4,
+      "timed_out": false,
+      "timeout_rex": 0,
+      "token_cap_packets": 2,
+      "total_packets": 300,
+      "trace_dir": "/workspace/results/verification/ackcmp-count-e4-d1500-clock_gated",
+      "wall_seconds": 0.0075
+    },
+    {
+      "ack_arrival_burst_max_pkts": 1,
+      "ack_delay_us": 1500,
+      "ack_every": 4,
+      "ack_mode": "time",
+      "ack_ratio_per_packet": 0.5,
+      "acks_emitted": 150,
+      "acks_received": 150,
+      "all_checks_passed": true,
+      "budget_binding": "clock_gated",
+      "buffer_packets": 64,
+      "completed": true,
+      "cwnd_peak_pkts": 67.56,
+      "cwnd_recover_us": null,
+      "drop_seqs": [],
+      "drops": 0,
+      "duration_s": 0.4508,
+      "early_250ms_peak_q_pkts": null,
+      "early_drops": null,
+      "fast_rex": 0,
+      "finish_us": 450820,
+      "instant_5ms_peak_q_pkts": null,
+      "invariants": [
+        {
+          "detail": "completed=True, packets=300, acked=300, inflight=0",
+          "name": "terminal_all_acked",
+          "ok": true
+        },
+        {
+          "detail": "attempt_bytes=300000, token_consumed=300000, wire_attempts=300, send_times=300",
+          "name": "token_conservation",
+          "ok": true
+        },
+        {
+          "detail": "min sampled token balance = 308 bytes",
+          "name": "token_balance_nonnegative",
+          "ok": true
+        },
+        {
+          "detail": "violating seqs=[]",
+          "name": "packet_lifecycle_order",
+          "ok": true
+        },
+        {
+          "detail": "events=2491, nondecreasing=True",
+          "name": "event_time_monotonic",
+          "ok": true
+        },
+        {
+          "detail": "acks=150, packets=300, mode=time",
+          "name": "ack_count_sane",
+          "ok": true
+        },
+        {
+          "detail": "ledger_bytes=0, ledger_pkts=0",
+          "name": "inflight_ledger_consistent",
+          "ok": true
+        }
+      ],
+      "late_drops": null,
+      "late_peak_q_pkts": null,
+      "mss_bytes": 1000,
+      "name": "ackcmp-time-e4-d1500-clock_gated",
+      "pacing_ratio": 1.0,
+      "packets_per_ack": 2.0,
+      "pause_ms": 0,
+      "pause_us": 0,
+      "pre_resume_drops": 0,
+      "queue_mean_pkts": 0.633,
+      "queue_peak_pkts": 2,
+      "queue_wait_max_us": 1000,
+      "queue_wait_p95_us": 1000.0,
+      "ramp_5_250ms_peak_q_pkts": null,
+      "resume": {},
+      "resume_instant_burst_pkts": null,
+      "resume_policy": "restart",
+      "retain_fraction": 0.5,
+      "retransmissions": 0,
+      "rtt_p50_us": 42564.0,
+      "rtt_p95_us": 43564.0,
+      "sender_burst_max_pkts": 3,
+      "stale_horizon_us": 600000,
+      "stale_tau_us": 2000000,
+      "state_at_resume": null,
+      "stop_reason": "all_acked",
+      "throughput_bps": 665454.1,
+      "timed_out": false,
+      "timeout_rex": 0,
+      "token_cap_packets": 2,
+      "total_packets": 300,
+      "trace_dir": "/workspace/results/verification/ackcmp-time-e4-d1500-clock_gated",
+      "wall_seconds": 0.0118
+    },
+    {
+      "ack_arrival_burst_max_pkts": 1,
+      "ack_delay_us": 1500,
+      "ack_every": 4,
+      "ack_mode": "combined",
+      "ack_ratio_per_packet": 0.5,
+      "acks_emitted": 150,
+      "acks_received": 150,
+      "all_checks_passed": true,
+      "budget_binding": "clock_gated",
+      "buffer_packets": 64,
+      "completed": true,
+      "cwnd_peak_pkts": 67.56,
+      "cwnd_recover_us": null,
+      "drop_seqs": [],
+      "drops": 0,
+      "duration_s": 0.4508,
+      "early_250ms_peak_q_pkts": null,
+      "early_drops": null,
+      "fast_rex": 0,
+      "finish_us": 450820,
+      "instant_5ms_peak_q_pkts": null,
+      "invariants": [
+        {
+          "detail": "completed=True, packets=300, acked=300, inflight=0",
+          "name": "terminal_all_acked",
+          "ok": true
+        },
+        {
+          "detail": "attempt_bytes=300000, token_consumed=300000, wire_attempts=300, send_times=300",
+          "name": "token_conservation",
+          "ok": true
+        },
+        {
+          "detail": "min sampled token balance = 308 bytes",
+          "name": "token_balance_nonnegative",
+          "ok": true
+        },
+        {
+          "detail": "violating seqs=[]",
+          "name": "packet_lifecycle_order",
+          "ok": true
+        },
+        {
+          "detail": "events=2491, nondecreasing=True",
+          "name": "event_time_monotonic",
+          "ok": true
+        },
+        {
+          "detail": "acks=150, packets=300, mode=combined",
+          "name": "ack_count_sane",
+          "ok": true
+        },
+        {
+          "detail": "ledger_bytes=0, ledger_pkts=0",
+          "name": "inflight_ledger_consistent",
+          "ok": true
+        }
+      ],
+      "late_drops": null,
+      "late_peak_q_pkts": null,
+      "mss_bytes": 1000,
+      "name": "ackcmp-combined-e4-d1500-clock_gated",
+      "pacing_ratio": 1.0,
+      "packets_per_ack": 2.0,
+      "pause_ms": 0,
+      "pause_us": 0,
+      "pre_resume_drops": 0,
+      "queue_mean_pkts": 0.633,
+      "queue_peak_pkts": 2,
+      "queue_wait_max_us": 1000,
+      "queue_wait_p95_us": 1000.0,
+      "ramp_5_250ms_peak_q_pkts": null,
+      "resume": {},
+      "resume_instant_burst_pkts": null,
+      "resume_policy": "restart",
+      "retain_fraction": 0.5,
+      "retransmissions": 0,
+      "rtt_p50_us": 42564.0,
+      "rtt_p95_us": 43564.0,
+      "sender_burst_max_pkts": 3,
+      "stale_horizon_us": 600000,
+      "stale_tau_us": 2000000,
+      "state_at_resume": null,
+      "stop_reason": "all_acked",
+      "throughput_bps": 665454.1,
+      "timed_out": false,
+      "timeout_rex": 0,
+      "token_cap_packets": 2,
+      "total_packets": 300,
+      "trace_dir": "/workspace/results/verification/ackcmp-combined-e4-d1500-clock_gated",
+      "wall_seconds": 0.0076
+    },
+    {
+      "ack_arrival_burst_max_pkts": 1,
+      "ack_delay_us": 1500,
+      "ack_every": 4,
+      "ack_mode": "combined",
+      "ack_ratio_per_packet": 0.5,
+      "acks_emitted": 150,
+      "acks_received": 150,
+      "all_checks_passed": true,
+      "budget_binding": "ack_granted",
+      "buffer_packets": 64,
+      "completed": true,
+      "cwnd_peak_pkts": 67.56,
+      "cwnd_recover_us": null,
+      "drop_seqs": [],
+      "drops": 0,
+      "duration_s": 0.4508,
+      "early_250ms_peak_q_pkts": null,
+      "early_drops": null,
+      "fast_rex": 0,
+      "finish_us": 450820,
+      "instant_5ms_peak_q_pkts": null,
+      "invariants": [
+        {
+          "detail": "completed=True, packets=300, acked=300, inflight=0",
+          "name": "terminal_all_acked",
+          "ok": true
+        },
+        {
+          "detail": "attempt_bytes=300000, token_consumed=300000, wire_attempts=300, send_times=300",
+          "name": "token_conservation",
+          "ok": true
+        },
+        {
+          "detail": "min sampled token balance = 0 bytes",
+          "name": "token_balance_nonnegative",
+          "ok": true
+        },
+        {
+          "detail": "violating seqs=[]",
+          "name": "packet_lifecycle_order",
+          "ok": true
+        },
+        {
+          "detail": "events=2491, nondecreasing=True",
+          "name": "event_time_monotonic",
+          "ok": true
+        },
+        {
+          "detail": "acks=150, packets=300, mode=combined",
+          "name": "ack_count_sane",
+          "ok": true
+        },
+        {
+          "detail": "ledger_bytes=0, ledger_pkts=0",
+          "name": "inflight_ledger_consistent",
+          "ok": true
+        }
+      ],
+      "late_drops": null,
+      "late_peak_q_pkts": null,
+      "mss_bytes": 1000,
+      "name": "ackcmp-combined-e4-d1500-ack_granted",
+      "pacing_ratio": 1.0,
+      "packets_per_ack": 2.0,
+      "pause_ms": 0,
+      "pause_us": 0,
+      "pre_resume_drops": 0,
+      "queue_mean_pkts": 11.956,
+      "queue_peak_pkts": 33,
+      "queue_wait_max_us": 33000,
+      "queue_wait_p95_us": 25000.0,
+      "ramp_5_250ms_peak_q_pkts": null,
+      "resume": {},
+      "resume_instant_burst_pkts": null,
+      "resume_policy": "restart",
+      "retain_fraction": 0.5,
+      "retransmissions": 0,
+      "rtt_p50_us": 64000.0,
+      "rtt_p95_us": 66564.0,
+      "sender_burst_max_pkts": 4,
+      "stale_horizon_us": 600000,
+      "stale_tau_us": 2000000,
+      "state_at_resume": null,
+      "stop_reason": "all_acked",
+      "throughput_bps": 665454.1,
+      "timed_out": false,
+      "timeout_rex": 0,
+      "token_cap_packets": 2,
+      "total_packets": 300,
+      "trace_dir": "/workspace/results/verification/ackcmp-combined-e4-d1500-ack_granted",
+      "wall_seconds": 0.0076
+    },
+    {
+      "ack_arrival_burst_max_pkts": 1,
+      "ack_delay_us": 2000,
+      "ack_every": 4,
+      "ack_mode": "combined",
+      "ack_ratio_per_packet": 0.355,
+      "acks_emitted": 71,
+      "acks_received": 71,
+      "all_checks_passed": true,
+      "budget_binding": "clock_gated",
+      "buffer_packets": 16,
+      "completed": true,
+      "cwnd_peak_pkts": 65.15,
+      "cwnd_recover_us": 205000,
+      "drop_seqs": [],
+      "drops": 0,
+      "duration_s": 0.7933,
+      "early_250ms_peak_q_pkts": 16,
+      "early_drops": 0,
+      "fast_rex": 0,
+      "finish_us": 793320,
+      "instant_5ms_peak_q_pkts": 3,
+      "invariants": [
+        {
+          "detail": "completed=True, packets=200, acked=200, inflight=0",
+          "name": "terminal_all_acked",
+          "ok": true
+        },
+        {
+          "detail": "attempt_bytes=200000, token_consumed=200000, wire_attempts=200, send_times=200",
+          "name": "token_conservation",
+          "ok": true
+        },
+        {
+          "detail": "min sampled token balance = 744 bytes",
+          "name": "token_balance_nonnegative",
+          "ok": true
+        },
+        {
+          "detail": "violating seqs=[]",
+          "name": "packet_lifecycle_order",
+          "ok": true
+        },
+        {
+          "detail": "events=1702, nondecreasing=True",
+          "name": "event_time_monotonic",
+          "ok": true
+        },
+        {
+          "detail": "acks=71, packets=200, mode=combined",
+          "name": "ack_count_sane",
+          "ok": true
+        },
+        {
+          "detail": "ledger_bytes=0, ledger_pkts=0",
+          "name": "inflight_ledger_consistent",
+          "ok": true
+        }
+      ],
+      "late_drops": 0,
+      "late_peak_q_pkts": 1,
+      "mss_bytes": 1000,
+      "name": "pause-restart-k0.5-p500ms-b16",
+      "pacing_ratio": 1.0,
+      "packets_per_ack": 2.817,
+      "pause_ms": 500,
+      "pause_us": 500000,
+      "pre_resume_drops": 0,
+      "queue_mean_pkts": 2.278,
+      "queue_peak_pkts": 16,
+      "queue_wait_max_us": 15000,
+      "queue_wait_p95_us": 15000.0,
+      "ramp_5_250ms_peak_q_pkts": 16,
+      "resume": {
+        "action": "reset_to_init",
+        "estimate_stale": false,
+        "estimator_age_us": 297744,
+        "estimator_rate_bps": 131309.4,
+        "freshness": 1.0,
+        "link_rate_bps": 1000000,
+        "new_cwnd_pkts": 4.0,
+        "old_cwnd_pkts": 64.0,
+        "pause_us": 500000,
+        "policy": "restart",
+        "resume_us": 500000,
+        "retained_fraction_applied": 0.0,
+        "state_at_resume": {
+          "app_queue_pkts": 140,
+          "inflight_bytes": 0,
+          "inflight_pkts": 0,
+          "queue_bytes": 0,
+          "queue_pkts": 0,
+          "token_balance_bytes": 16000
+        }
+      },
+      "resume_instant_burst_pkts": 4,
+      "resume_policy": "restart",
+      "retain_fraction": 0.5,
+      "retransmissions": 0,
+      "rtt_p50_us": 52064.0,
+      "rtt_p95_us": 58064.0,
+      "sender_burst_max_pkts": 6,
+      "stale_horizon_us": 600000,
+      "stale_tau_us": 2000000,
+      "state_at_resume": {
+        "app_queue_pkts": 140,
+        "inflight_bytes": 0,
+        "inflight_pkts": 0,
+        "queue_bytes": 0,
+        "queue_pkts": 0,
+        "token_balance_bytes": 16000
+      },
+      "stop_reason": "all_acked",
+      "throughput_bps": 252105.1,
+      "timed_out": false,
+      "timeout_rex": 0,
+      "token_cap_packets": 16,
+      "total_packets": 200,
+      "trace_dir": "/workspace/results/verification/pause-restart-k0.5-p500ms-b16",
+      "wall_seconds": 0.0043
+    },
+    {
+      "ack_arrival_burst_max_pkts": 1,
+      "ack_delay_us": 2000,
+      "ack_every": 4,
+      "ack_mode": "combined",
+      "ack_ratio_per_packet": 0.345,
+      "acks_emitted": 69,
+      "acks_received": 69,
+      "all_checks_passed": true,
+      "budget_binding": "clock_gated",
+      "buffer_packets": 16,
+      "completed": true,
+      "cwnd_peak_pkts": 65.6,
+      "cwnd_recover_us": 75000,
+      "drop_seqs": [],
+      "drops": 0,
+      "duration_s": 0.6911,
+      "early_250ms_peak_q_pkts": 16,
+      "early_drops": 0,
+      "fast_rex": 0,
+      "finish_us": 691128,
+      "instant_5ms_peak_q_pkts": 15,
+      "invariants": [
+        {
+          "detail": "completed=True, packets=200, acked=200, inflight=0",
+          "name": "terminal_all_acked",
+          "ok": true
+        },
+        {
+          "detail": "attempt_bytes=200000, token_consumed=200000, wire_attempts=200, send_times=200",
+          "name": "token_conservation",
+          "ok": true
+        },
+        {
+          "detail": "min sampled token balance = 0 bytes",
+          "name": "token_balance_nonnegative",
+          "ok": true
+        },
+        {
+          "detail": "violating seqs=[]",
+          "name": "packet_lifecycle_order",
+          "ok": true
+        },
+        {
+          "detail": "events=1678, nondecreasing=True",
+          "name": "event_time_monotonic",
+          "ok": true
+        },
+        {
+          "detail": "acks=69, packets=200, mode=combined",
+          "name": "ack_count_sane",
+          "ok": true
+        },
+        {
+          "detail": "ledger_bytes=0, ledger_pkts=0",
+          "name": "inflight_ledger_consistent",
+          "ok": true
+        }
+      ],
+      "late_drops": 0,
+      "late_peak_q_pkts": 0,
+      "mss_bytes": 1000,
+      "name": "pause-retain-k0.5-p500ms-b16",
+      "pacing_ratio": 1.0,
+      "packets_per_ack": 2.899,
+      "pause_ms": 500,
+      "pause_us": 500000,
+      "pre_resume_drops": 0,
+      "queue_mean_pkts": 3.225,
+      "queue_peak_pkts": 16,
+      "queue_wait_max_us": 15000,
+      "queue_wait_p95_us": 15000.0,
+      "ramp_5_250ms_peak_q_pkts": 16,
+      "resume": {
+        "action": "retain_decayed",
+        "estimate_stale": false,
+        "estimator_age_us": 297744,
+        "estimator_rate_bps": 131309.4,
+        "freshness": 1.0,
+        "link_rate_bps": 1000000,
+        "new_cwnd_pkts": 32.0,
+        "old_cwnd_pkts": 64.0,
+        "pause_us": 500000,
+        "policy": "retain",
+        "resume_us": 500000,
+        "retained_fraction_applied": 0.467,
+        "state_at_resume": {
+          "app_queue_pkts": 140,
+          "inflight_bytes": 0,
+          "inflight_pkts": 0,
+          "queue_bytes": 0,
+          "queue_pkts": 0,
+          "token_balance_bytes": 16000
+        }
+      },
+      "resume_instant_burst_pkts": 16,
+      "resume_policy": "retain",
+      "retain_fraction": 0.5,
+      "retransmissions": 0,
+      "rtt_p50_us": 56064.0,
+      "rtt_p95_us": 58064.0,
+      "sender_burst_max_pkts": 17,
+      "stale_horizon_us": 600000,
+      "stale_tau_us": 2000000,
+      "state_at_resume": {
+        "app_queue_pkts": 140,
+        "inflight_bytes": 0,
+        "inflight_pkts": 0,
+        "queue_bytes": 0,
+        "queue_pkts": 0,
+        "token_balance_bytes": 16000
+      },
+      "stop_reason": "all_acked",
+      "throughput_bps": 289382.0,
+      "timed_out": false,
+      "timeout_rex": 0,
+      "token_cap_packets": 16,
+      "total_packets": 200,
+      "trace_dir": "/workspace/results/verification/pause-retain-k0.5-p500ms-b16",
+      "wall_seconds": 0.0044
+    },
+    {
+      "ack_arrival_burst_max_pkts": 1,
+      "ack_delay_us": 2000,
+      "ack_every": 4,
+      "ack_mode": "combined",
+      "ack_ratio_per_packet": 0.355,
+      "acks_emitted": 71,
+      "acks_received": 71,
+      "all_checks_passed": true,
+      "budget_binding": "clock_gated",
+      "buffer_packets": 16,
+      "completed": true,
+      "cwnd_peak_pkts": 65.15,
+      "cwnd_recover_us": 205000,
+      "drop_seqs": [],
+      "drops": 0,
+      "duration_s": 1.7933,
+      "early_250ms_peak_q_pkts": 16,
+      "early_drops": 0,
+      "fast_rex": 0,
+      "finish_us": 1793320,
+      "instant_5ms_peak_q_pkts": 3,
+      "invariants": [
+        {
+          "detail": "completed=True, packets=200, acked=200, inflight=0",
+          "name": "terminal_all_acked",
+          "ok": true
+        },
+        {
+          "detail": "attempt_bytes=200000, token_consumed=200000, wire_attempts=200, send_times=200",
+          "name": "token_conservation",
+          "ok": true
+        },
+        {
+          "detail": "min sampled token balance = 744 bytes",
+          "name": "token_balance_nonnegative",
+          "ok": true
+        },
+        {
+          "detail": "violating seqs=[]",
+          "name": "packet_lifecycle_order",
+          "ok": true
+        },
+        {
+          "detail": "events=1902, nondecreasing=True",
+          "name": "event_time_monotonic",
+          "ok": true
+        },
+        {
+          "detail": "acks=71, packets=200, mode=combined",
+          "name": "ack_count_sane",
+          "ok": true
+        },
+        {
+          "detail": "ledger_bytes=0, ledger_pkts=0",
+          "name": "inflight_ledger_consistent",
+          "ok": true
+        }
+      ],
+      "late_drops": 0,
+      "late_peak_q_pkts": 1,
+      "mss_bytes": 1000,
+      "name": "pause-restart-k0.5-p1500ms-b16",
+      "pacing_ratio": 1.0,
+      "packets_per_ack": 2.817,
+      "pause_ms": 1500,
+      "pause_us": 1500000,
+      "pre_resume_drops": 0,
+      "queue_mean_pkts": 1.006,
+      "queue_peak_pkts": 16,
+      "queue_wait_max_us": 15000,
+      "queue_wait_p95_us": 15000.0,
+      "ramp_5_250ms_peak_q_pkts": 16,
+      "resume": {
+        "action": "reset_to_init",
+        "estimate_stale": true,
+        "estimator_age_us": 1297744,
+        "estimator_rate_bps": 41182.3,
+        "freshness": 1.0,
+        "link_rate_bps": 1000000,
+        "new_cwnd_pkts": 4.0,
+        "old_cwnd_pkts": 64.0,
+        "pause_us": 1500000,
+        "policy": "restart",
+        "resume_us": 1500000,
+        "retained_fraction_applied": 0.0,
+        "state_at_resume": {
+          "app_queue_pkts": 140,
+          "inflight_bytes": 0,
+          "inflight_pkts": 0,
+          "queue_bytes": 0,
+          "queue_pkts": 0,
+          "token_balance_bytes": 16000
+        }
+      },
+      "resume_instant_burst_pkts": 4,
+      "resume_policy": "restart",
+      "retain_fraction": 0.5,
+      "retransmissions": 0,
+      "rtt_p50_us": 52064.0,
+      "rtt_p95_us": 58064.0,
+      "sender_burst_max_pkts": 6,
+      "stale_horizon_us": 600000,
+      "stale_tau_us": 2000000,
+      "state_at_resume": {
+        "app_queue_pkts": 140,
+        "inflight_bytes": 0,
+        "inflight_pkts": 0,
+        "queue_bytes": 0,
+        "queue_pkts": 0,
+        "token_balance_bytes": 16000
+      },
+      "stop_reason": "all_acked",
+      "throughput_bps": 111525.0,
+      "timed_out": false,
+      "timeout_rex": 0,
+      "token_cap_packets": 16,
+      "total_packets": 200,
+      "trace_dir": "/workspace/results/verification/pause-restart-k0.5-p1500ms-b16",
+      "wall_seconds": 0.0052
+    },
+    {
+      "ack_arrival_burst_max_pkts": 1,
+      "ack_delay_us": 2000,
+      "ack_every": 4,
+      "ack_mode": "combined",
+      "ack_ratio_per_packet": 0.345,
+      "acks_emitted": 69,
+      "acks_received": 69,
+      "all_checks_passed": true,
+      "budget_binding": "clock_gated",
+      "buffer_packets": 16,
+      "completed": true,
+      "cwnd_peak_pkts": 68.06,
+      "cwnd_recover_us": 90000,
+      "drop_seqs": [],
+      "drops": 0,
+      "duration_s": 1.6941,
+      "early_250ms_peak_q_pkts": 16,
+      "early_drops": 0,
+      "fast_rex": 0,
+      "finish_us": 1694128,
+      "instant_5ms_peak_q_pkts": 15,
+      "invariants": [
+        {
+          "detail": "completed=True, packets=200, acked=200, inflight=0",
+          "name": "terminal_all_acked",
+          "ok": true
+        },
+        {
+          "detail": "attempt_bytes=200000, token_consumed=200000, wire_attempts=200, send_times=200",
+          "name": "token_conservation",
+          "ok": true
+        },
+        {
+          "detail": "min sampled token balance = 0 bytes",
+          "name": "token_balance_nonnegative",
+          "ok": true
+        },
+        {
+          "detail": "violating seqs=[]",
+          "name": "packet_lifecycle_order",
+          "ok": true
+        },
+        {
+          "detail": "events=1878, nondecreasing=True",
+          "name": "event_time_monotonic",
+          "ok": true
+        },
+        {
+          "detail": "acks=69, packets=200, mode=combined",
+          "name": "ack_count_sane",
+          "ok": true
+        },
+        {
+          "detail": "ledger_bytes=0, ledger_pkts=0",
+          "name": "inflight_ledger_consistent",
+          "ok": true
+        }
+      ],
+      "late_drops": 0,
+      "late_peak_q_pkts": 0,
+      "mss_bytes": 1000,
+      "name": "pause-retain-k0.75-p1500ms-b16",
+      "pacing_ratio": 1.0,
+      "packets_per_ack": 2.899,
+      "pause_ms": 1500,
+      "pause_us": 1500000,
+      "pre_resume_drops": 0,
+      "queue_mean_pkts": 1.317,
+      "queue_peak_pkts": 16,
+      "queue_wait_max_us": 15000,
+      "queue_wait_p95_us": 15000.0,
+      "ramp_5_250ms_peak_q_pkts": 16,
+      "resume": {
+        "action": "retain_decayed",
+        "estimate_stale": true,
+        "estimator_age_us": 1297744,
+        "estimator_rate_bps": 41182.3,
+        "freshness": 0.6376,
+        "link_rate_bps": 1000000,
+        "new_cwnd_pkts": 30.606,
+        "old_cwnd_pkts": 64.0,
+        "pause_us": 1500000,
+        "policy": "retain",
+        "resume_us": 1500000,
+        "retained_fraction_applied": 0.443,
+        "state_at_resume": {
+          "app_queue_pkts": 140,
+          "inflight_bytes": 0,
+          "inflight_pkts": 0,
+          "queue_bytes": 0,
+          "queue_pkts": 0,
+          "token_balance_bytes": 16000
+        }
+      },
+      "resume_instant_burst_pkts": 16,
+      "resume_policy": "retain",
+      "retain_fraction": 0.75,
+      "retransmissions": 0,
+      "rtt_p50_us": 56064.0,
+      "rtt_p95_us": 58064.0,
+      "sender_burst_max_pkts": 17,
+      "stale_horizon_us": 600000,
+      "stale_tau_us": 2000000,
+      "state_at_resume": {
+        "app_queue_pkts": 140,
+        "inflight_bytes": 0,
+        "inflight_pkts": 0,
+        "queue_bytes": 0,
+        "queue_pkts": 0,
+        "token_balance_bytes": 16000
+      },
+      "stop_reason": "all_acked",
+      "throughput_bps": 118054.8,
+      "timed_out": false,
+      "timeout_rex": 0,
+      "token_cap_packets": 16,
+      "total_packets": 200,
+      "trace_dir": "/workspace/results/verification/pause-retain-k0.75-p1500ms-b16",
+      "wall_seconds": 0.0073
+    },
+    {
+      "ack_arrival_burst_max_pkts": 1,
+      "ack_delay_us": 2000,
+      "ack_every": 4,
+      "ack_mode": "combined",
+      "ack_ratio_per_packet": 0.345,
+      "acks_emitted": 69,
+      "acks_received": 69,
+      "all_checks_passed": true,
+      "budget_binding": "clock_gated",
+      "buffer_packets": 64,
+      "completed": true,
+      "cwnd_peak_pkts": 68.06,
+      "cwnd_recover_us": 90000,
+      "drop_seqs": [],
+      "drops": 0,
+      "duration_s": 1.6941,
+      "early_250ms_peak_q_pkts": 16,
+      "early_drops": 0,
+      "fast_rex": 0,
+      "finish_us": 1694128,
+      "instant_5ms_peak_q_pkts": 15,
+      "invariants": [
+        {
+          "detail": "completed=True, packets=200, acked=200, inflight=0",
+          "name": "terminal_all_acked",
+          "ok": true
+        },
+        {
+          "detail": "attempt_bytes=200000, token_consumed=200000, wire_attempts=200, send_times=200",
+          "name": "token_conservation",
+          "ok": true
+        },
+        {
+          "detail": "min sampled token balance = 0 bytes",
+          "name": "token_balance_nonnegative",
+          "ok": true
+        },
+        {
+          "detail": "violating seqs=[]",
+          "name": "packet_lifecycle_order",
+          "ok": true
+        },
+        {
+          "detail": "events=1878, nondecreasing=True",
+          "name": "event_time_monotonic",
+          "ok": true
+        },
+        {
+          "detail": "acks=69, packets=200, mode=combined",
+          "name": "ack_count_sane",
+          "ok": true
+        },
+        {
+          "detail": "ledger_bytes=0, ledger_pkts=0",
+          "name": "inflight_ledger_consistent",
+          "ok": true
+        }
+      ],
+      "late_drops": 0,
+      "late_peak_q_pkts": 0,
+      "mss_bytes": 1000,
+      "name": "bufshrink-b64-retain",
+      "pacing_ratio": 1.0,
+      "packets_per_ack": 2.899,
+      "pause_ms": 1500,
+      "pause_us": 1500000,
+      "pre_resume_drops": 0,
+      "queue_mean_pkts": 1.317,
+      "queue_peak_pkts": 16,
+      "queue_wait_max_us": 15000,
+      "queue_wait_p95_us": 15000.0,
+      "ramp_5_250ms_peak_q_pkts": 16,
+      "resume": {
+        "action": "retain_decayed",
+        "estimate_stale": true,
+        "estimator_age_us": 1297744,
+        "estimator_rate_bps": 41182.3,
+        "freshness": 0.6376,
+        "link_rate_bps": 1000000,
+        "new_cwnd_pkts": 30.606,
+        "old_cwnd_pkts": 64.0,
+        "pause_us": 1500000,
+        "policy": "retain",
+        "resume_us": 1500000,
+        "retained_fraction_applied": 0.443,
+        "state_at_resume": {
+          "app_queue_pkts": 140,
+          "inflight_bytes": 0,
+          "inflight_pkts": 0,
+          "queue_bytes": 0,
+          "queue_pkts": 0,
+          "token_balance_bytes": 16000
+        }
+      },
+      "resume_instant_burst_pkts": 16,
+      "resume_policy": "retain",
+      "retain_fraction": 0.75,
+      "retransmissions": 0,
+      "rtt_p50_us": 56064.0,
+      "rtt_p95_us": 58064.0,
+      "sender_burst_max_pkts": 17,
+      "stale_horizon_us": 600000,
+      "stale_tau_us": 2000000,
+      "state_at_resume": {
+        "app_queue_pkts": 140,
+        "inflight_bytes": 0,
+        "inflight_pkts": 0,
+        "queue_bytes": 0,
+        "queue_pkts": 0,
+        "token_balance_bytes": 16000
+      },
+      "stop_reason": "all_acked",
+      "throughput_bps": 118054.8,
+      "timed_out": false,
+      "timeout_rex": 0,
+      "token_cap_packets": 16,
+      "total_packets": 200,
+      "trace_dir": "/workspace/results/verification/bufshrink-b64-retain",
+      "wall_seconds": 0.0069
+    },
+    {
+      "ack_arrival_burst_max_pkts": 1,
+      "ack_delay_us": 2000,
+      "ack_every": 4,
+      "ack_mode": "combined",
+      "ack_ratio_per_packet": 0.345,
+      "acks_emitted": 69,
+      "acks_received": 69,
+      "all_checks_passed": true,
+      "budget_binding": "clock_gated",
+      "buffer_packets": 16,
+      "completed": true,
+      "cwnd_peak_pkts": 68.06,
+      "cwnd_recover_us": 90000,
+      "drop_seqs": [],
+      "drops": 0,
+      "duration_s": 1.6941,
+      "early_250ms_peak_q_pkts": 16,
+      "early_drops": 0,
+      "fast_rex": 0,
+      "finish_us": 1694128,
+      "instant_5ms_peak_q_pkts": 15,
+      "invariants": [
+        {
+          "detail": "completed=True, packets=200, acked=200, inflight=0",
+          "name": "terminal_all_acked",
+          "ok": true
+        },
+        {
+          "detail": "attempt_bytes=200000, token_consumed=200000, wire_attempts=200, send_times=200",
+          "name": "token_conservation",
+          "ok": true
+        },
+        {
+          "detail": "min sampled token balance = 0 bytes",
+          "name": "token_balance_nonnegative",
+          "ok": true
+        },
+        {
+          "detail": "violating seqs=[]",
+          "name": "packet_lifecycle_order",
+          "ok": true
+        },
+        {
+          "detail": "events=1878, nondecreasing=True",
+          "name": "event_time_monotonic",
+          "ok": true
+        },
+        {
+          "detail": "acks=69, packets=200, mode=combined",
+          "name": "ack_count_sane",
+          "ok": true
+        },
+        {
+          "detail": "ledger_bytes=0, ledger_pkts=0",
+          "name": "inflight_ledger_consistent",
+          "ok": true
+        }
+      ],
+      "late_drops": 0,
+      "late_peak_q_pkts": 0,
+      "mss_bytes": 1000,
+      "name": "bufshrink-b16-retain",
+      "pacing_ratio": 1.0,
+      "packets_per_ack": 2.899,
+      "pause_ms": 1500,
+      "pause_us": 1500000,
+      "pre_resume_drops": 0,
+      "queue_mean_pkts": 1.317,
+      "queue_peak_pkts": 16,
+      "queue_wait_max_us": 15000,
+      "queue_wait_p95_us": 15000.0,
+      "ramp_5_250ms_peak_q_pkts": 16,
+      "resume": {
+        "action": "retain_decayed",
+        "estimate_stale": true,
+        "estimator_age_us": 1297744,
+        "estimator_rate_bps": 41182.3,
+        "freshness": 0.6376,
+        "link_rate_bps": 1000000,
+        "new_cwnd_pkts": 30.606,
+        "old_cwnd_pkts": 64.0,
+        "pause_us": 1500000,
+        "policy": "retain",
+        "resume_us": 1500000,
+        "retained_fraction_applied": 0.443,
+        "state_at_resume": {
+          "app_queue_pkts": 140,
+          "inflight_bytes": 0,
+          "inflight_pkts": 0,
+          "queue_bytes": 0,
+          "queue_pkts": 0,
+          "token_balance_bytes": 16000
+        }
+      },
+      "resume_instant_burst_pkts": 16,
+      "resume_policy": "retain",
+      "retain_fraction": 0.75,
+      "retransmissions": 0,
+      "rtt_p50_us": 56064.0,
+      "rtt_p95_us": 58064.0,
+      "sender_burst_max_pkts": 17,
+      "stale_horizon_us": 600000,
+      "stale_tau_us": 2000000,
+      "state_at_resume": {
+        "app_queue_pkts": 140,
+        "inflight_bytes": 0,
+        "inflight_pkts": 0,
+        "queue_bytes": 0,
+        "queue_pkts": 0,
+        "token_balance_bytes": 16000
+      },
+      "stop_reason": "all_acked",
+      "throughput_bps": 118054.8,
+      "timed_out": false,
+      "timeout_rex": 0,
+      "token_cap_packets": 16,
+      "total_packets": 200,
+      "trace_dir": "/workspace/results/verification/bufshrink-b16-retain",
+      "wall_seconds": 0.0058
+    },
+    {
+      "ack_arrival_burst_max_pkts": 1,
+      "ack_delay_us": 2000,
+      "ack_every": 4,
+      "ack_mode": "combined",
+      "ack_ratio_per_packet": 0.4,
+      "acks_emitted": 80,
+      "acks_received": 80,
+      "all_checks_passed": true,
+      "budget_binding": "clock_gated",
+      "buffer_packets": 8,
+      "completed": true,
+      "cwnd_peak_pkts": 31.0,
+      "cwnd_recover_us": 260000,
+      "drop_seqs": [
+        27,
+        43,
+        44,
+        45,
+        49,
+        50,
+        51,
+        55
+      ],
+      "drops": 8,
+      "duration_s": 2.146,
+      "early_250ms_peak_q_pkts": 3,
+      "early_drops": 0,
+      "fast_rex": 1,
+      "finish_us": 2145960,
+      "instant_5ms_peak_q_pkts": 3,
+      "invariants": [
+        {
+          "detail": "completed=True, packets=200, acked=200, inflight=0",
+          "name": "terminal_all_acked",
+          "ok": true
+        },
+        {
+          "detail": "attempt_bytes=209000, token_consumed=209000, wire_attempts=209, send_times=209",
+          "name": "token_conservation",
+          "ok": true
+        },
+        {
+          "detail": "min sampled token balance = 1808 bytes",
+          "name": "token_balance_nonnegative",
+          "ok": true
+        },
+        {
+          "detail": "violating seqs=[]",
+          "name": "packet_lifecycle_order",
+          "ok": true
+        },
+        {
+          "detail": "events=2031, nondecreasing=True",
+          "name": "event_time_monotonic",
+          "ok": true
+        },
+        {
+          "detail": "acks=80, packets=200, mode=combined",
+          "name": "ack_count_sane",
+          "ok": true
+        },
+        {
+          "detail": "ledger_bytes=0, ledger_pkts=0",
+          "name": "inflight_ledger_consistent",
+          "ok": true
+        }
+      ],
+      "late_drops": 0,
+      "late_peak_q_pkts": 3,
+      "mss_bytes": 1000,
+      "name": "bufshrink-b8-retain",
+      "pacing_ratio": 1.0,
+      "packets_per_ack": 2.5,
+      "pause_ms": 1500,
+      "pause_us": 1500000,
+      "pre_resume_drops": 8,
+      "queue_mean_pkts": 0.21,
+      "queue_peak_pkts": 8,
+      "queue_wait_max_us": 8000,
+      "queue_wait_p95_us": 7000.0,
+      "ramp_5_250ms_peak_q_pkts": 3,
+      "resume": {
+        "action": "retain_decayed",
+        "estimate_stale": false,
+        "estimator_age_us": 136936,
+        "estimator_rate_bps": 34707.3,
+        "freshness": 0.6376,
+        "link_rate_bps": 1000000,
+        "new_cwnd_pkts": 4.303,
+        "old_cwnd_pkts": 9.0,
+        "pause_us": 1500000,
+        "policy": "retain",
+        "resume_us": 1500000,
+        "retained_fraction_applied": 0.061,
+        "state_at_resume": {
+          "app_queue_pkts": 140,
+          "inflight_bytes": 0,
+          "inflight_pkts": 0,
+          "queue_bytes": 0,
+          "queue_pkts": 0,
+          "token_balance_bytes": 16000
+        }
+      },
+      "resume_instant_burst_pkts": 4,
+      "resume_policy": "retain",
+      "retain_fraction": 0.75,
+      "retransmissions": 9,
+      "rtt_p50_us": 43064.0,
+      "rtt_p95_us": 73872.0,
+      "sender_burst_max_pkts": 6,
+      "stale_horizon_us": 600000,
+      "stale_tau_us": 2000000,
+      "state_at_resume": {
+        "app_queue_pkts": 140,
+        "inflight_bytes": 0,
+        "inflight_pkts": 0,
+        "queue_bytes": 0,
+        "queue_pkts": 0,
+        "token_balance_bytes": 16000
+      },
+      "stop_reason": "all_acked",
+      "throughput_bps": 93198.4,
+      "timed_out": false,
+      "timeout_rex": 8,
+      "token_cap_packets": 16,
+      "total_packets": 200,
+      "trace_dir": "/workspace/results/verification/bufshrink-b8-retain",
+      "wall_seconds": 0.0063
+    }
+  ],
+  "suite": "verification"
+}

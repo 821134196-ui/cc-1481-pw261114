@@ -1,0 +1,15 @@
+{
+  "config_name": "probe-overflow-retain-k100-p1500-b16",
+  "events_sha256": "f83bb7abcd31e22ee81f91d11429dd7301e0d5f9bb8e43e0b7a82eb454cb5273",
+  "n_events": 951,
+  "n_packets": 80,
+  "note": "ran_at/wall_seconds 不参与确定性哈希; packets/events 哈希才是重放依据",
+  "package_version": "1.0.0",
+  "packets_sha256": "4a0d1ab8ab7faf8bf35b531c296ffd26617b82aeedae2155e57fbd61bdb39fc6",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+  "python_version": "3.11.2",
+  "ran_at_utc": "2026-12-07T17:52:59+00:00",
+  "seed": 26111481,
+  "tool": "transport_lab",
+  "wall_seconds": 0.002891
+}
